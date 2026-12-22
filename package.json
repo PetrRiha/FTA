@@ -2,7 +2,10 @@
   "name": "fta",
   "private": true,
   "scripts": {
-    "test": "playwright test"
+    "test": "playwright test",
+    "test:watch": "playwright test --config=playwright.watch.config.ts",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",

@@ -13,7 +13,13 @@ export default defineConfig({
   ],
   use: {
     baseURL: 'https://demo.playwright.dev',
-    trace: 'retain-on-failure',
+    // Every run can be reviewed visually, passing tests included.
+    trace: 'on',
+    video: {
+      mode: 'on',
+      size: { width: 1280, height: 720 },
+      show: { actions: { duration: 800 }, test: { level: 'step', position: 'top-left' } },
+    },
   },
   projects: [{ name: 'chrome', use: { ...devices['Desktop Chrome'] } }],
 });
