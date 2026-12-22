@@ -1,0 +1,11 @@
+{
+  "name": "fta",
+  "private": true,
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "playwright-qase-reporter": "^2.11.0"
+  }
+}
