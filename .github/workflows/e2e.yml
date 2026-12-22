@@ -14,6 +14,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      # Without the token the Qase reporter only logs an error and the job stays green.
+      - name: Check that the Qase token is set
+        env:
+          QASE_API_TOKEN: ${{ secrets.QASE_API_TOKEN }}
+        run: |
+          if [ -z "$QASE_API_TOKEN" ]; then
+            echo "::error::Repository secret QASE_API_TOKEN is missing, results would not reach Qase."
+            exit 1
+          fi
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
         with:
